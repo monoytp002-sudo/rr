@@ -1,0 +1,6 @@
+{
+  "name": "Demo Bistro",
+  "description": "QR-code based restaurant table ordering and voice order confirmation system with live kitchen dashboard and real-time order tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
