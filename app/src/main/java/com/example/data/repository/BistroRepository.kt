@@ -256,7 +256,8 @@ private fun SettingsEntity.toDomain() = BistroSettings(
     voiceLanguage = VoiceLanguage.entries.find { it.code == voiceLanguageCode } ?: VoiceLanguage.ENGLISH,
     speechSpeed = speechSpeed,
     repeatEvery15Seconds = repeatEvery15Seconds,
-    qrBaseUrl = qrBaseUrl
+    qrBaseUrl = qrBaseUrl,
+    apkDownloadUrl = apkDownloadUrl
 )
 
 private fun BistroSettings.toEntity() = SettingsEntity(
@@ -266,5 +267,6 @@ private fun BistroSettings.toEntity() = SettingsEntity(
     voiceLanguageCode = voiceLanguage.code,
     speechSpeed = speechSpeed,
     repeatEvery15Seconds = repeatEvery15Seconds,
-    qrBaseUrl = qrBaseUrl
+    qrBaseUrl = qrBaseUrl,
+    apkDownloadUrl = apkDownloadUrl
 )

@@ -83,5 +83,6 @@ data class SettingsEntity(
     val voiceLanguageCode: String,
     val speechSpeed: Float,
     val repeatEvery15Seconds: Boolean,
-    val qrBaseUrl: String
+    val qrBaseUrl: String,
+    val apkDownloadUrl: String = ""
 )

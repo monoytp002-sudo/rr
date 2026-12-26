@@ -81,7 +81,8 @@ data class BistroSettings(
     val voiceLanguage: VoiceLanguage = VoiceLanguage.ENGLISH,
     val speechSpeed: Float = 1.0f,
     val repeatEvery15Seconds: Boolean = true,
-    val qrBaseUrl: String = "https://demobistro.app/order"
+    val qrBaseUrl: String = "https://demobistro.app/order",
+    val apkDownloadUrl: String = ""
 )
 
 data class CartEntry(

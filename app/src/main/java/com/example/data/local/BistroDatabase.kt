@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.data.model.MenuCategory
 import com.example.data.model.VoiceLanguage
 
@@ -15,7 +17,7 @@ import com.example.data.model.VoiceLanguage
         OrderItemEntity::class,
         SettingsEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class BistroDatabase : RoomDatabase() {
@@ -25,13 +27,22 @@ abstract class BistroDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: BistroDatabase? = null
 
+        private val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE settings ADD COLUMN apkDownloadUrl TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
         fun getInstance(context: Context): BistroDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
                     BistroDatabase::class.java,
                     "demo_bistro.db"
-                ).build().also { INSTANCE = it }
+                )
+                    .addMigrations(MIGRATION_1_2)
+                    .build()
+                    .also { INSTANCE = it }
             }
         }
 
@@ -154,7 +165,8 @@ abstract class BistroDatabase : RoomDatabase() {
             voiceLanguageCode = VoiceLanguage.ENGLISH.code,
             speechSpeed = 1.0f,
             repeatEvery15Seconds = true,
-            qrBaseUrl = "https://demobistro.app/order"
+            qrBaseUrl = "https://demobistro.app/order",
+            apkDownloadUrl = ""
         )
     }
 }
